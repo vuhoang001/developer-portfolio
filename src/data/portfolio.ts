@@ -41,6 +41,9 @@ export type Profile = {
   summary: string;
   /** Longer bio for the About section. Falls back to summary if unset. */
   about?: string;
+  location?: string;
+  yearsExperience?: number;
+  availability?: string;
 };
 
 export type Contact = {
@@ -55,6 +58,9 @@ export const profile: Profile = {
     "I build backend systems that run in production every day — multi-tenant auth, procurement workflows, and reliability patterns for enterprise platforms.",
   about:
     "I'm a backend software engineer who builds internal enterprise systems: authentication services, procurement and order workflows, and reliability patterns (outbox, unit of work) for production systems. I also design and build tooling for AI agents (Model Context Protocol servers with safety-by-default guarantees), and I'm familiar with data pipeline technologies such as Kafka, Flink, Spark, and Iceberg.",
+  location: "Hanoi, Vietnam (GMT+7)",
+  yearsExperience: 2,
+  availability: "Full-time (currently employed) · Open to freelance work",
 };
 
 // Leave the array empty ([]) to hide this block entirely in the left column.

@@ -1,5 +1,13 @@
 import Link from "next/link";
 import { profile, skills, projects, otherContributions, experience, contact } from "@/data/portfolio";
+import Reveal from "@/components/Reveal";
+
+const skillGroups: { label: string; items: string[] }[] = [
+  { label: ".NET Backend", items: [".NET / C#", "Entity Framework Core", "Clean Architecture / DDD", "CQRS (MediatR)"] },
+  { label: "Backend Patterns", items: ["Outbox pattern", "REST API", "Multi-tenant architecture", "Background jobs"] },
+  { label: "Data & Infra", items: ["SQL (SQL Server / PostgreSQL)", "CI/CD (GitHub Actions)", "Docker"] },
+  { label: "Python & AI Tooling", items: ["Python", "FastAPI", "Model Context Protocol (MCP)", "LangChain / LangGraph"] },
+];
 
 function renderBoldSegments(text: string) {
   return text.split(/\*\*(.+?)\*\*/g).map((part, i) =>
@@ -24,10 +32,12 @@ function SectionHeading({ children }: { children: React.ReactNode }) {
 export function AboutSection() {
   return (
     <section id="about" aria-label="About" className="mb-16 scroll-mt-24">
-      <SectionHeading>About</SectionHeading>
-      <p className="leading-relaxed text-gray-600 dark:text-cream-muted">
-        {profile.about ?? profile.summary}
-      </p>
+      <Reveal>
+        <SectionHeading>About</SectionHeading>
+        <p className="leading-relaxed text-gray-600 dark:text-cream-muted">
+          {profile.about ?? profile.summary}
+        </p>
+      </Reveal>
     </section>
   );
 }
@@ -37,17 +47,31 @@ export function SkillsSection() {
 
   return (
     <section id="skills" aria-label="Skills" className="mb-16 scroll-mt-24">
-      <SectionHeading>Skills</SectionHeading>
-      <ul className="flex flex-wrap gap-2" aria-label="Skills">
-        {skills.map((item) => (
-          <li
-            key={item}
-            className="rounded-full border border-gray-200 px-3 py-1.5 text-sm font-medium text-gray-900 dark:border-cream/20 dark:text-cream"
-          >
-            {item}
-          </li>
-        ))}
-      </ul>
+      <Reveal>
+        <SectionHeading>Skills</SectionHeading>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {skillGroups.map((group) => (
+            <div
+              key={group.label}
+              className="rounded-lg border border-gray-200 bg-gray-50 p-4 dark:border-cream/10 dark:bg-charcoal-soft"
+            >
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-cream-muted">
+                {group.label}
+              </h3>
+              <ul className="mt-2 flex flex-wrap gap-2" aria-label={group.label}>
+                {group.items.map((item) => (
+                  <li
+                    key={item}
+                    className="rounded-full border border-gray-200 px-3 py-1.5 text-sm font-medium text-gray-900 dark:border-cream/20 dark:text-cream"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </Reveal>
     </section>
   );
 }
@@ -57,12 +81,13 @@ export function ProjectsSection() {
 
   return (
     <section id="projects" aria-label="Featured Projects" className="mb-16 scroll-mt-24">
+      <Reveal>
       <SectionHeading>Featured Projects</SectionHeading>
-      <ul className="space-y-10">
+      <ul className="space-y-6">
         {projects.map((project) => (
           <li
             key={project.name}
-            className="rounded-lg border border-gray-200 bg-gray-50 p-5 transition-colors hover:border-terracotta/40 dark:border-cream/10 dark:bg-charcoal-soft motion-reduce:transition-none"
+            className="rounded-lg border border-gray-200 bg-gray-50 p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-terracotta/40 hover:shadow-md dark:border-cream/10 dark:bg-charcoal-soft motion-reduce:transition-none motion-reduce:hover:translate-y-0"
           >
             <h3 className="text-lg font-semibold text-gray-900 dark:text-cream">
               {project.name}
@@ -130,16 +155,20 @@ export function ProjectsSection() {
           <h3 className="text-sm font-semibold uppercase tracking-widest text-gray-500 dark:text-cream-muted">
             Other Contributions
           </h3>
-          <ul className="mt-4 space-y-2">
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
             {otherContributions.map((item) => (
-              <li key={item.name} className="text-sm text-gray-600 dark:text-cream-muted">
-                <span className="font-medium text-gray-900 dark:text-cream">{item.name}:</span>{" "}
-                {item.note}
+              <li
+                key={item.name}
+                className="rounded-lg border border-gray-200 bg-gray-50 p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:border-terracotta/40 hover:shadow-md dark:border-cream/10 dark:bg-charcoal-soft motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+              >
+                <span className="text-sm font-medium text-gray-900 dark:text-cream">{item.name}</span>
+                <p className="mt-1 text-sm text-gray-600 dark:text-cream-muted">{item.note}</p>
               </li>
             ))}
           </ul>
         </div>
       )}
+      </Reveal>
     </section>
   );
 }
@@ -149,6 +178,7 @@ export function ExperienceSection() {
 
   return (
     <section id="experience" aria-label="Experience" className="mb-16 scroll-mt-24">
+      <Reveal>
       <SectionHeading>Experience</SectionHeading>
       <ol className="space-y-8">
         {experience.map((item) => (
@@ -175,6 +205,7 @@ export function ExperienceSection() {
           </li>
         ))}
       </ol>
+      </Reveal>
     </section>
   );
 }
@@ -184,10 +215,12 @@ export function ContactSection() {
 
   return (
     <section id="contact" aria-label="Contact" className="mb-16 scroll-mt-24">
-      <SectionHeading>Contact</SectionHeading>
-      {contact.message && (
-        <p className="leading-relaxed text-gray-600 dark:text-cream-muted">{contact.message}</p>
-      )}
+      <Reveal>
+        <SectionHeading>Contact</SectionHeading>
+        {contact.message && (
+          <p className="leading-relaxed text-gray-600 dark:text-cream-muted">{contact.message}</p>
+        )}
+      </Reveal>
     </section>
   );
 }

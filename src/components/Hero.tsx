@@ -14,6 +14,26 @@ export default function Hero() {
         {profile.summary}
       </p>
 
+      {(profile.yearsExperience || profile.location || profile.availability) && (
+        <ul className="mt-4 flex flex-wrap gap-2" aria-label="Quick facts">
+          {profile.yearsExperience && (
+            <li className="rounded-lg border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs font-medium text-gray-700 dark:border-cream/10 dark:bg-charcoal-soft dark:text-cream-muted">
+              {profile.yearsExperience}+ years experience
+            </li>
+          )}
+          {profile.location && (
+            <li className="rounded-lg border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs font-medium text-gray-700 dark:border-cream/10 dark:bg-charcoal-soft dark:text-cream-muted">
+              {profile.location}
+            </li>
+          )}
+          {profile.availability && (
+            <li className="rounded-lg border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs font-medium text-gray-700 dark:border-cream/10 dark:bg-charcoal-soft dark:text-cream-muted">
+              {profile.availability}
+            </li>
+          )}
+        </ul>
+      )}
+
       {(socialLinks.length > 0 || cvUrl || contact.email) && (
         <div className="mt-6 flex flex-wrap items-center gap-4">
           {contact.email && (
