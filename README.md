@@ -41,6 +41,7 @@ Mọi field đánh dấu `// TODO` là dữ liệu mẫu, cần thay bằng dữ
 - `profile.name`, `profile.role`, `profile.summary` — tên, vai trò, mô tả 1 câu ở cột trái và mục Giới thiệu.
 - `socialLinks` — danh sách link (GitHub, LinkedIn,...). Để mảng rỗng `[]` sẽ ẩn hẳn khối này.
 - `cvUrl` — đường dẫn file CV (xem mục "Thêm ảnh dự án và CV" bên dưới). Để trống `""` sẽ ẩn link CV.
+- `skills` — mảng nhóm kỹ năng, mỗi nhóm gồm `category` và `items` (list chip). Tuỳ chỉnh tự do; mảng rỗng `[]` sẽ ẩn hẳn mục "Kỹ năng".
 - `projects` — mỗi dự án gồm `name`, `problem` (bài toán), `myRole` (phần bạn trực tiếp làm), `tech`, và tuỳ chọn `result`, `demoUrl`, `githubUrl`. Mảng rỗng `[]` sẽ ẩn hẳn mục "Dự án nổi bật".
 - `experience` — mỗi mục gồm `role`, `company`, `period`, `description`, tuỳ chọn `tech`. Mảng rỗng `[]` sẽ ẩn hẳn mục "Kinh nghiệm".
 - `contact` — `email` và/hoặc `message`. Để cả hai trống/`undefined` sẽ ẩn hẳn mục "Liên hệ".

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { profile, projects, experience, contact } from "@/data/portfolio";
+import { profile, skills, projects, experience, contact } from "@/data/portfolio";
 
 function SectionHeading({ children }: { children: React.ReactNode }) {
   return (
@@ -14,6 +14,33 @@ export function AboutSection() {
     <section id="about" aria-label="Giới thiệu" className="mb-16 scroll-mt-24">
       <SectionHeading>Giới thiệu</SectionHeading>
       <p className="leading-relaxed text-cream-muted">{profile.summary}</p>
+    </section>
+  );
+}
+
+export function SkillsSection() {
+  if (skills.length === 0) return null;
+
+  return (
+    <section id="skills" aria-label="Kỹ năng" className="mb-16 scroll-mt-24">
+      <SectionHeading>Kỹ năng</SectionHeading>
+      <ul className="space-y-6">
+        {skills.map((group) => (
+          <li key={group.category}>
+            <h3 className="text-sm font-medium text-cream">{group.category}</h3>
+            <ul className="mt-3 flex flex-wrap gap-2" aria-label={`Kỹ năng thuộc nhóm ${group.category}`}>
+              {group.items.map((item) => (
+                <li
+                  key={item}
+                  className="rounded-full bg-terracotta/10 px-3 py-1 text-xs font-medium text-terracotta"
+                >
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

@@ -20,6 +20,11 @@ export type Project = {
   githubUrl?: string;
 };
 
+export type SkillGroup = {
+  category: string;
+  items: string[];
+};
+
 export type ExperienceItem = {
   role: string;
   company: string;
@@ -70,6 +75,17 @@ export const projects: Project[] = [
     demoUrl: undefined, // TODO: điền link demo nếu có
     githubUrl: undefined, // TODO: điền link GitHub nếu có
   },
+];
+
+// TODO: danh sách công nghệ đã dùng thật — chỉnh lại nếu cần. Mảng rỗng [] sẽ ẩn hẳn mục "Kỹ năng".
+export const skills: SkillGroup[] = [
+  { category: "Ngôn ngữ", items: ["Python", "C#", "TypeScript", "JavaScript", "SQL"] },
+  { category: "Data & Streaming", items: ["Apache Kafka", "Apache Flink", "Apache Spark", "Apache Iceberg", "Trino", "dbt", "Apache Airflow", "MinIO"] },
+  { category: "Backend", items: ["FastAPI", "ASP.NET Core", "Clean Architecture / DDD", "gRPC", "RabbitMQ", "Entity Framework Core"] },
+  { category: "Frontend", items: ["React / Next.js", "Vue 3", "Tailwind CSS"] },
+  { category: "AI / Agent tooling", items: ["Model Context Protocol (MCP)", "LangChain / LangGraph"] },
+  { category: "Database", items: ["PostgreSQL", "SQL Server", "MongoDB", "SQLite"] },
+  { category: "DevOps & Infra", items: ["Docker", "GitHub Actions", "Nginx", "Terraform"] },
 ];
 
 // TODO: thay bằng kinh nghiệm thật của bạn. Mảng rỗng [] sẽ ẩn hẳn mục "Kinh nghiệm".
