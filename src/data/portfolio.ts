@@ -66,16 +66,45 @@ export const socialLinks: SocialLink[] = [
 // Leave empty ("") or remove this line to hide the CV link in the left column.
 export const cvUrl: string = "";
 
-// TODO: replace with your real projects. An empty array [] hides the "Featured Projects" section.
+// Real company projects, written anonymized on purpose: no company name, internal
+// product/system/server/host names, or partner system names. Private-repo work, so
+// no public demoUrl/githubUrl for these entries.
 export const projects: Project[] = [
   {
-    name: "Sample Project 1", // TODO: real project name
-    problem: "Describe the problem or issue the project solves.", // TODO
-    myRole: "Describe the part you directly worked on.", // TODO
-    tech: ["Next.js", "TypeScript", "Tailwind CSS"], // TODO
-    result: undefined, // TODO: fill in if available, e.g. "Cut page load time by 30%"
-    demoUrl: undefined, // TODO: demo link if available
-    githubUrl: undefined, // TODO: GitHub link if available
+    name: "MCP Server Framework for an Internal Data Platform",
+    problem:
+      "Internal teams and an AI assistant needed a safe way to call into an on-premise enterprise data platform (ingest, pipelines, tables, SQL, reports) without risking destructive writes.",
+    myRole:
+      "Designed and built the entire MCP (Model Context Protocol) server framework solo: a tool registry generated from the platform's OpenAPI spec, a write-gate that blocks every write/delete action until explicitly approved, default-on output redaction, and a self-signed internal CA with TLS plus automatic rollback on bad config. Verified assumptions against the live system over VPN instead of guessing from docs, which caught an undocumented API parameter shape.",
+    tech: ["Python", "FastAPI", "Model Context Protocol (MCP)", "TLS / internal CA", "pytest", "GitHub Actions"],
+    result: "81 read tools registered across 26 tags; every architecture decision recorded as an ADR with Accepted/Superseded status.",
+  },
+  {
+    name: "Healthcare Data Ingestion & Lakehouse Pipeline",
+    problem:
+      "A hospital data platform needed to ingest reporting data from external systems reliably and serve it to dashboards without duplicating data already held by a partner system.",
+    myRole:
+      "Owned the backend end-to-end: ingest API, raw-zone storage, Iceberg tables, and a query layer serving a FastAPI backend. Diagnosed and recovered from two real production incidents (a credential rotation that broke writes, and a storage bucket that was deleted without anyone noticing), and built a replacement authentication layer when an external dependency went down and I had no access to fix it directly.",
+    tech: ["Python", "Apache Iceberg", "Trino", "MinIO (S3-compatible storage)", "FastAPI", "Kafka (prior iteration)"],
+    result: "Pipeline runs in production; incident response and design trade-offs documented internally.",
+  },
+  {
+    name: "AI Chat Assistant Embedded in a BI Platform",
+    problem:
+      "Non-technical users of an internal BI tool needed to create and edit charts and dashboards without writing SQL, without the AI being able to silently destroy existing work.",
+    myRole:
+      "Built the chat extension end-to-end: a LangGraph agent with human-in-the-loop confirmation before any destructive action, a dedicated MCP server with a second, independent write-gate, and compatibility fixes for a newer LLM backend (schema format, parallel tool calls, multi-turn state).",
+    tech: ["Python", "LangChain / LangGraph", "Flask", "MCP", "Google Gemini API"],
+    result: "Running in production; a secret-scan over its documentation site found 0 leaked credentials out of 24 known patterns checked.",
+  },
+  {
+    name: "Enterprise BI Dashboards on a Lakehouse",
+    problem:
+      "Business and hospital stakeholders needed executive-level dashboards built directly on top of raw lakehouse data, without duplicating it into a separate warehouse.",
+    myRole:
+      "Built 17 dashboards (11 for one business line, 6 for hospital reporting) on an open-source BI tool connected straight to the lakehouse, and designed a small supporting database to fix a data-quality issue where inconsistent naming across roughly 50 sites was breaking validation rules.",
+    tech: ["Apache Superset", "SQL", "PostgreSQL", "dbt-style modeling"],
+    result: "Dashboards shipped and used for real reporting; all 16 required data-quality checks pass.",
   },
 ];
 
