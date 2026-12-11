@@ -1,9 +1,12 @@
+<div align="center">
+
 # Portfolio cá nhân
 
-Khung (skeleton) website portfolio: Next.js (App Router) + TypeScript + Tailwind CSS.
-Chưa có nội dung thật — đây là bộ khung để bạn điền dữ liệu dần.
+Portfolio cá nhân, xây bằng Next.js (App Router) + TypeScript + Tailwind CSS, bố cục 2 cột lấy cảm hứng từ [brittanychiang.com](https://brittanychiang.com).
 
-## Chạy local
+</div>
+
+## 🛠 Installation & Setup
 
 ```bash
 npm install
@@ -11,6 +14,25 @@ npm run dev
 ```
 
 Mở http://localhost:3000 (nếu cổng 3000 đang bận, Next.js tự chuyển sang 3001 và báo trong terminal).
+
+## 🚀 Building and Running for Production
+
+```bash
+npm run build
+npm start
+```
+
+## 🎨 Color Reference
+
+Khai báo tại `src/app/globals.css`.
+
+| Color | Hex |
+|---|---|
+| Charcoal | `#1b1c1e` |
+| Charcoal Soft | `#24262a` |
+| Cream | `#f4f0e8` |
+| Cream Muted | `#9c9a96` |
+| Terracotta | `#d1703f` |
 
 ## Cần sửa gì trong `src/data/portfolio.ts`
 
