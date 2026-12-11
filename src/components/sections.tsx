@@ -1,5 +1,18 @@
 import Link from "next/link";
-import { profile, skills, projects, experience, contact } from "@/data/portfolio";
+import { profile, skills, projects, otherContributions, experience, contact } from "@/data/portfolio";
+import CopyEmailButton from "@/components/CopyEmailButton";
+
+function renderBoldSegments(text: string) {
+  return text.split(/\*\*(.+?)\*\*/g).map((part, i) =>
+    i % 2 === 1 ? (
+      <strong key={i} className="font-medium text-cream">
+        {part}
+      </strong>
+    ) : (
+      part
+    )
+  );
+}
 
 function SectionHeading({ children }: { children: React.ReactNode }) {
   return (
@@ -24,20 +37,13 @@ export function SkillsSection() {
   return (
     <section id="skills" aria-label="Skills" className="mb-16 scroll-mt-24">
       <SectionHeading>Skills</SectionHeading>
-      <ul className="space-y-6">
-        {skills.map((group) => (
-          <li key={group.category}>
-            <h3 className="text-sm font-medium text-cream">{group.category}</h3>
-            <ul className="mt-3 flex flex-wrap gap-2" aria-label={`${group.category} skills`}>
-              {group.items.map((item) => (
-                <li
-                  key={item}
-                  className="rounded-full bg-terracotta/10 px-3 py-1 text-xs font-medium text-terracotta"
-                >
-                  {item}
-                </li>
-              ))}
-            </ul>
+      <ul className="flex flex-wrap gap-2" aria-label="Skills">
+        {skills.map((item) => (
+          <li
+            key={item}
+            className="rounded-full border border-cream/20 px-3 py-1.5 text-sm font-medium text-cream"
+          >
+            {item}
           </li>
         ))}
       </ul>
@@ -62,10 +68,17 @@ export function ProjectsSection() {
               <span className="font-medium text-cream">Problem: </span>
               {project.problem}
             </p>
-            <p className="mt-2 text-sm text-cream-muted">
-              <span className="font-medium text-cream">My role: </span>
-              {project.myRole}
-            </p>
+            <div className="mt-2 text-sm text-cream-muted">
+              <span className="font-medium text-cream">My role:</span>
+              <ul className="mt-1 space-y-1">
+                {project.myRole.map((bullet, i) => (
+                  <li key={i} className="flex gap-2">
+                    <span className="text-terracotta">–</span>
+                    <span>{renderBoldSegments(bullet)}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
             {project.result && (
               <p className="mt-2 text-sm text-cream-muted">
                 <span className="font-medium text-cream">Result: </span>
@@ -109,6 +122,20 @@ export function ProjectsSection() {
           </li>
         ))}
       </ul>
+      {otherContributions.length > 0 && (
+        <div className="mt-10">
+          <h3 className="text-sm font-semibold uppercase tracking-widest text-cream-muted">
+            Other Contributions
+          </h3>
+          <ul className="mt-4 space-y-2">
+            {otherContributions.map((item) => (
+              <li key={item.name} className="text-sm text-cream-muted">
+                <span className="font-medium text-cream">{item.name}:</span> {item.note}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </section>
   );
 }
@@ -158,12 +185,15 @@ export function ContactSection() {
         <p className="leading-relaxed text-cream-muted">{contact.message}</p>
       )}
       {contact.email && (
-        <Link
-          href={`mailto:${contact.email}`}
-          className="mt-4 inline-block font-medium text-cream underline-offset-4 hover:text-terracotta hover:underline focus-visible:underline"
-        >
-          {contact.email}
-        </Link>
+        <div className="mt-4 flex flex-wrap items-center gap-4">
+          <Link
+            href={`mailto:${contact.email}`}
+            className="inline-flex items-center rounded-full bg-terracotta px-4 py-2 text-sm font-semibold text-charcoal transition-colors hover:bg-terracotta/90 motion-reduce:transition-none"
+          >
+            Email me
+          </Link>
+          <CopyEmailButton email={contact.email} />
+        </div>
       )}
     </section>
   );
