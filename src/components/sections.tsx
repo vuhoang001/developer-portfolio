@@ -11,9 +11,9 @@ function SectionHeading({ children }: { children: React.ReactNode }) {
 
 export function AboutSection() {
   return (
-    <section id="about" aria-label="Giới thiệu" className="mb-16 scroll-mt-24">
-      <SectionHeading>Giới thiệu</SectionHeading>
-      <p className="leading-relaxed text-cream-muted">{profile.summary}</p>
+    <section id="about" aria-label="About" className="mb-16 scroll-mt-24">
+      <SectionHeading>About</SectionHeading>
+      <p className="leading-relaxed text-cream-muted">{profile.about ?? profile.summary}</p>
     </section>
   );
 }
@@ -22,13 +22,13 @@ export function SkillsSection() {
   if (skills.length === 0) return null;
 
   return (
-    <section id="skills" aria-label="Kỹ năng" className="mb-16 scroll-mt-24">
-      <SectionHeading>Kỹ năng</SectionHeading>
+    <section id="skills" aria-label="Skills" className="mb-16 scroll-mt-24">
+      <SectionHeading>Skills</SectionHeading>
       <ul className="space-y-6">
         {skills.map((group) => (
           <li key={group.category}>
             <h3 className="text-sm font-medium text-cream">{group.category}</h3>
-            <ul className="mt-3 flex flex-wrap gap-2" aria-label={`Kỹ năng thuộc nhóm ${group.category}`}>
+            <ul className="mt-3 flex flex-wrap gap-2" aria-label={`${group.category} skills`}>
               {group.items.map((item) => (
                 <li
                   key={item}
@@ -49,8 +49,8 @@ export function ProjectsSection() {
   if (projects.length === 0) return null;
 
   return (
-    <section id="projects" aria-label="Dự án nổi bật" className="mb-16 scroll-mt-24">
-      <SectionHeading>Dự án nổi bật</SectionHeading>
+    <section id="projects" aria-label="Featured Projects" className="mb-16 scroll-mt-24">
+      <SectionHeading>Featured Projects</SectionHeading>
       <ul className="space-y-10">
         {projects.map((project) => (
           <li
@@ -59,20 +59,20 @@ export function ProjectsSection() {
           >
             <h3 className="text-lg font-semibold text-cream">{project.name}</h3>
             <p className="mt-2 text-sm text-cream-muted">
-              <span className="font-medium text-cream">Bài toán: </span>
+              <span className="font-medium text-cream">Problem: </span>
               {project.problem}
             </p>
             <p className="mt-2 text-sm text-cream-muted">
-              <span className="font-medium text-cream">Phần tôi làm: </span>
+              <span className="font-medium text-cream">My role: </span>
               {project.myRole}
             </p>
             {project.result && (
               <p className="mt-2 text-sm text-cream-muted">
-                <span className="font-medium text-cream">Kết quả: </span>
+                <span className="font-medium text-cream">Result: </span>
                 {project.result}
               </p>
             )}
-            <ul className="mt-4 flex flex-wrap gap-2" aria-label="Công nghệ sử dụng">
+            <ul className="mt-4 flex flex-wrap gap-2" aria-label="Technologies used">
               {project.tech.map((tech) => (
                 <li
                   key={tech}
@@ -91,7 +91,7 @@ export function ProjectsSection() {
                     rel="noreferrer noopener"
                     className="text-sm font-medium text-cream underline-offset-4 hover:text-terracotta hover:underline focus-visible:underline"
                   >
-                    Xem demo
+                    View demo
                   </Link>
                 )}
                 {project.githubUrl && (
@@ -117,8 +117,8 @@ export function ExperienceSection() {
   if (experience.length === 0) return null;
 
   return (
-    <section id="experience" aria-label="Kinh nghiệm" className="mb-16 scroll-mt-24">
-      <SectionHeading>Kinh nghiệm</SectionHeading>
+    <section id="experience" aria-label="Experience" className="mb-16 scroll-mt-24">
+      <SectionHeading>Experience</SectionHeading>
       <ol className="space-y-8">
         {experience.map((item) => (
           <li key={`${item.company}-${item.role}`}>
@@ -130,7 +130,7 @@ export function ExperienceSection() {
             </div>
             <p className="mt-2 text-sm text-cream-muted">{item.description}</p>
             {item.tech && item.tech.length > 0 && (
-              <ul className="mt-3 flex flex-wrap gap-2" aria-label="Công nghệ sử dụng">
+              <ul className="mt-3 flex flex-wrap gap-2" aria-label="Technologies used">
                 {item.tech.map((tech) => (
                   <li
                     key={tech}
@@ -152,8 +152,8 @@ export function ContactSection() {
   if (!contact.email && !contact.message) return null;
 
   return (
-    <section id="contact" aria-label="Liên hệ" className="mb-16 scroll-mt-24">
-      <SectionHeading>Liên hệ</SectionHeading>
+    <section id="contact" aria-label="Contact" className="mb-16 scroll-mt-24">
+      <SectionHeading>Contact</SectionHeading>
       {contact.message && (
         <p className="leading-relaxed text-cream-muted">{contact.message}</p>
       )}

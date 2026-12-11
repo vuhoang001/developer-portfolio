@@ -12,22 +12,23 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-// TODO: thay title/description/OG bằng nội dung thật trước khi deploy.
 export const metadata: Metadata = {
-  title: "Tên của bạn — Portfolio",
-  description: "Một câu mô tả ngắn về bạn và điều bạn đang theo đuổi.",
+  title: "Trần Vũ Hoàng — Portfolio",
+  description:
+    "Software engineer focused on streaming data engineering and backend systems.",
   openGraph: {
-    title: "Tên của bạn — Portfolio",
-    description: "Một câu mô tả ngắn về bạn và điều bạn đang theo đuổi.",
+    title: "Trần Vũ Hoàng — Portfolio",
+    description:
+      "Software engineer focused on streaming data engineering and backend systems.",
     type: "website",
-    locale: "vi_VN",
+    locale: "en_US",
   },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="vi"
+      lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-charcoal text-cream">

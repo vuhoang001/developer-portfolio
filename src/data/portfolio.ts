@@ -1,6 +1,6 @@
-// Dữ liệu nội dung cho portfolio. Mọi giá trị dưới đây là PLACEHOLDER mẫu —
-// thay bằng dữ liệu thật của bạn trước khi deploy. Xem README.md mục
-// "Cần sửa gì trong src/data/portfolio.ts" để biết danh sách chi tiết.
+// Content data for the portfolio. Replace placeholder projects/experience
+// with real data before deploying. See README.md "What to edit in
+// src/data/portfolio.ts" for details.
 
 export type SocialLink = {
   label: string;
@@ -9,12 +9,12 @@ export type SocialLink = {
 
 export type Project = {
   name: string;
-  /** Bài toán / vấn đề cần giải quyết. */
+  /** Problem the project solves. */
   problem: string;
-  /** Phần bạn trực tiếp đảm nhận trong dự án. */
+  /** The part you directly worked on. */
   myRole: string;
   tech: string[];
-  /** Kết quả đạt được — bỏ trống (undefined) nếu chưa có số liệu. */
+  /** Outcome achieved — leave undefined if no metric yet. */
   result?: string;
   demoUrl?: string;
   githubUrl?: string;
@@ -28,7 +28,7 @@ export type SkillGroup = {
 export type ExperienceItem = {
   role: string;
   company: string;
-  /** Ví dụ: "2023 — Hiện tại" */
+  /** e.g. "2023 — Present" */
   period: string;
   description: string;
   tech?: string[];
@@ -37,8 +37,10 @@ export type ExperienceItem = {
 export type Profile = {
   name: string;
   role: string;
-  /** Mô tả bản thân trong đúng một câu, hiển thị dưới vai trò ở cột trái. */
+  /** One-sentence tagline shown under the role in the left column. */
   summary: string;
+  /** Longer bio for the About section. Falls back to summary if unset. */
+  about?: string;
 };
 
 export type Contact = {
@@ -47,39 +49,39 @@ export type Contact = {
 };
 
 export const profile: Profile = {
-  name: "Tên của bạn", // TODO: thay bằng tên thật
-  role: "Vai trò / chức danh của bạn", // TODO: ví dụ "Software Engineer"
+  name: "Trần Vũ Hoàng",
+  role: "Software Engineer",
   summary:
-    "Một câu mô tả ngắn về bạn và điều bạn đang theo đuổi.", // TODO: thay bằng mô tả thật
+    "Software engineer focused on streaming data engineering and backend systems.",
+  about:
+    "I'm a software engineer focused on streaming data engineering and backend systems. I've independently designed and operated a real data pipeline for a healthcare platform (ingest → Iceberg → Trino), handled real production incidents, and built an MCP (Model Context Protocol) framework for AI agents with safety-by-default design. I also build small full-stack .NET/Vue products that are deployed and running. Currently deepening my Kafka/Flink skills.",
 };
 
-// TODO: thay url bằng link GitHub / LinkedIn thật, hoặc xoá mục không dùng.
-// Để trống (mảng rỗng []) sẽ ẩn hẳn khối liên kết này ở cột trái.
+// Leave the array empty ([]) to hide this block entirely in the left column.
 export const socialLinks: SocialLink[] = [
-  { label: "GitHub", url: "https://github.com/your-username" },
-  { label: "LinkedIn", url: "https://linkedin.com/in/your-username" },
+  { label: "GitHub", url: "https://github.com/vuhoang001" },
 ];
 
-// TODO: thay bằng đường dẫn CV thật (đặt file trong thư mục public/, xem README).
-// Để trống ("") hoặc xoá dòng này sẽ ẩn link CV ở cột trái.
+// TODO: set to a real CV path (place the file in public/, see README).
+// Leave empty ("") or remove this line to hide the CV link in the left column.
 export const cvUrl: string = "";
 
-// TODO: thay bằng dự án thật của bạn. Mảng rỗng [] sẽ ẩn hẳn mục "Dự án nổi bật".
+// TODO: replace with your real projects. An empty array [] hides the "Featured Projects" section.
 export const projects: Project[] = [
   {
-    name: "Dự án mẫu 1", // TODO: thay bằng tên dự án thật
-    problem: "Mô tả bài toán hoặc vấn đề dự án giải quyết.", // TODO
-    myRole: "Mô tả phần bạn trực tiếp làm trong dự án.", // TODO
+    name: "Sample Project 1", // TODO: real project name
+    problem: "Describe the problem or issue the project solves.", // TODO
+    myRole: "Describe the part you directly worked on.", // TODO
     tech: ["Next.js", "TypeScript", "Tailwind CSS"], // TODO
-    result: undefined, // TODO: điền kết quả nếu có, ví dụ "Giảm 30% thời gian tải trang"
-    demoUrl: undefined, // TODO: điền link demo nếu có
-    githubUrl: undefined, // TODO: điền link GitHub nếu có
+    result: undefined, // TODO: fill in if available, e.g. "Cut page load time by 30%"
+    demoUrl: undefined, // TODO: demo link if available
+    githubUrl: undefined, // TODO: GitHub link if available
   },
 ];
 
-// TODO: danh sách công nghệ đã dùng thật — chỉnh lại nếu cần. Mảng rỗng [] sẽ ẩn hẳn mục "Kỹ năng".
+// TODO: adjust if your real tech list differs. An empty array [] hides the "Skills" section.
 export const skills: SkillGroup[] = [
-  { category: "Ngôn ngữ", items: ["Python", "C#", "TypeScript", "JavaScript", "SQL"] },
+  { category: "Languages", items: ["Python", "C#", "TypeScript", "JavaScript", "SQL"] },
   { category: "Data & Streaming", items: ["Apache Kafka", "Apache Flink", "Apache Spark", "Apache Iceberg", "Trino", "dbt", "Apache Airflow", "MinIO"] },
   { category: "Backend", items: ["FastAPI", "ASP.NET Core", "Clean Architecture / DDD", "gRPC", "RabbitMQ", "Entity Framework Core"] },
   { category: "Frontend", items: ["React / Next.js", "Vue 3", "Tailwind CSS"] },
@@ -88,20 +90,18 @@ export const skills: SkillGroup[] = [
   { category: "DevOps & Infra", items: ["Docker", "GitHub Actions", "Nginx", "Terraform"] },
 ];
 
-// TODO: thay bằng kinh nghiệm thật của bạn. Mảng rỗng [] sẽ ẩn hẳn mục "Kinh nghiệm".
+// TODO: replace with your real experience. An empty array [] hides the "Experience" section.
 export const experience: ExperienceItem[] = [
   {
-    role: "Vị trí công việc mẫu", // TODO
-    company: "Tên công ty mẫu", // TODO
+    role: "Sample Job Title", // TODO
+    company: "Sample Company Name", // TODO
     period: "0000 — 0000", // TODO
-    description: "Mô tả ngắn công việc và đóng góp của bạn tại đây.", // TODO
+    description: "Short description of your work and contributions here.", // TODO
     tech: ["TypeScript", "React"], // TODO
   },
 ];
 
-// TODO: thay bằng email thật và/hoặc lời mời liên hệ của bạn.
-// Cả hai trường trống/undefined sẽ ẩn hẳn mục "Liên hệ".
 export const contact: Contact = {
-  email: "ban@vidu.com", // TODO: thay bằng email thật
-  message: "Luôn sẵn sàng trò chuyện về các dự án mới hoặc cơ hội hợp tác.", // TODO
+  email: "vuhoang250203@gmail.com",
+  message: "Always open to chat about new projects or opportunities.",
 };

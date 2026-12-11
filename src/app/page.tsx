@@ -9,12 +9,12 @@ import {
 import { skills, projects, experience, contact } from "@/data/portfolio";
 
 const navItems = [
-  { id: "about", label: "Giới thiệu" },
-  ...(skills.length > 0 ? [{ id: "skills", label: "Kỹ năng" }] : []),
-  ...(projects.length > 0 ? [{ id: "projects", label: "Dự án" }] : []),
-  ...(experience.length > 0 ? [{ id: "experience", label: "Kinh nghiệm" }] : []),
+  { id: "about", label: "About" },
+  ...(skills.length > 0 ? [{ id: "skills", label: "Skills" }] : []),
+  ...(projects.length > 0 ? [{ id: "projects", label: "Projects" }] : []),
+  ...(experience.length > 0 ? [{ id: "experience", label: "Experience" }] : []),
   ...(contact.email || contact.message
-    ? [{ id: "contact", label: "Liên hệ" }]
+    ? [{ id: "contact", label: "Contact" }]
     : []),
 ];
 

@@ -21,7 +21,7 @@ export default function Sidebar({ navItems }: { navItems: NavItem[] }) {
         </p>
 
         {navItems.length > 1 && (
-          <nav aria-label="Điều hướng theo mục" className="mt-12 hidden lg:block">
+          <nav aria-label="Section navigation" className="mt-12 hidden lg:block">
             <ul className="space-y-3">
               {navItems.map((item) => (
                 <li key={item.id}>
