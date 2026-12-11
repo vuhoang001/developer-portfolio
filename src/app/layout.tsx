@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { profile } from "@/data/portfolio";
+import { ThemeProvider } from "next-themes";
+import Footer from "@/components/Footer";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -30,14 +31,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
+      className={`${geistSans.variable} ${geistMono.variable} antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-charcoal text-cream">
-        {children}
-        {/* shortcut: year is fixed at build time (cacheComponents disallows new Date() at render), bump yearly */}
-        <footer className="px-6 py-6 text-center text-xs text-cream-muted md:px-12 lg:px-16">
-          © {2026} {profile.name}
-        </footer>
+      <body className="min-h-screen bg-white text-gray-900 dark:bg-charcoal dark:text-cream">
+        <ThemeProvider attribute="class" defaultTheme="dark">
+          <div className="flex min-h-screen flex-col justify-between p-8 pt-6 md:pt-8">
+            <main className="mx-auto w-full max-w-2xl">{children}</main>
+            <Footer />
+          </div>
+        </ThemeProvider>
       </body>
     </html>
   );

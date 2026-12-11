@@ -1,11 +1,10 @@
 import Link from "next/link";
 import { profile, skills, projects, otherContributions, experience, contact } from "@/data/portfolio";
-import CopyEmailButton from "@/components/CopyEmailButton";
 
 function renderBoldSegments(text: string) {
   return text.split(/\*\*(.+?)\*\*/g).map((part, i) =>
     i % 2 === 1 ? (
-      <strong key={i} className="font-medium text-cream">
+      <strong key={i} className="font-medium text-gray-900 dark:text-cream">
         {part}
       </strong>
     ) : (
@@ -16,7 +15,7 @@ function renderBoldSegments(text: string) {
 
 function SectionHeading({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="sticky top-0 -mx-6 mb-4 bg-charcoal/90 px-6 py-3 text-sm font-semibold uppercase tracking-widest text-cream backdrop-blur sm:-mx-0 sm:bg-transparent sm:px-0 sm:py-0 lg:static lg:mb-4">
+    <h2 className="mb-4 text-sm font-semibold uppercase tracking-widest text-gray-900 dark:text-cream">
       {children}
     </h2>
   );
@@ -26,7 +25,9 @@ export function AboutSection() {
   return (
     <section id="about" aria-label="About" className="mb-16 scroll-mt-24">
       <SectionHeading>About</SectionHeading>
-      <p className="leading-relaxed text-cream-muted">{profile.about ?? profile.summary}</p>
+      <p className="leading-relaxed text-gray-600 dark:text-cream-muted">
+        {profile.about ?? profile.summary}
+      </p>
     </section>
   );
 }
@@ -41,7 +42,7 @@ export function SkillsSection() {
         {skills.map((item) => (
           <li
             key={item}
-            className="rounded-full border border-cream/20 px-3 py-1.5 text-sm font-medium text-cream"
+            className="rounded-full border border-gray-200 px-3 py-1.5 text-sm font-medium text-gray-900 dark:border-cream/20 dark:text-cream"
           >
             {item}
           </li>
@@ -61,15 +62,17 @@ export function ProjectsSection() {
         {projects.map((project) => (
           <li
             key={project.name}
-            className="rounded-lg border border-cream/10 bg-charcoal-soft p-5 transition-colors hover:border-terracotta/40 motion-reduce:transition-none"
+            className="rounded-lg border border-gray-200 bg-gray-50 p-5 transition-colors hover:border-terracotta/40 dark:border-cream/10 dark:bg-charcoal-soft motion-reduce:transition-none"
           >
-            <h3 className="text-lg font-semibold text-cream">{project.name}</h3>
-            <p className="mt-2 text-sm text-cream-muted">
-              <span className="font-medium text-cream">Problem: </span>
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-cream">
+              {project.name}
+            </h3>
+            <p className="mt-2 text-sm text-gray-600 dark:text-cream-muted">
+              <span className="font-medium text-gray-900 dark:text-cream">Problem: </span>
               {project.problem}
             </p>
-            <div className="mt-2 text-sm text-cream-muted">
-              <span className="font-medium text-cream">My role:</span>
+            <div className="mt-2 text-sm text-gray-600 dark:text-cream-muted">
+              <span className="font-medium text-gray-900 dark:text-cream">My role:</span>
               <ul className="mt-1 space-y-1">
                 {project.myRole.map((bullet, i) => (
                   <li key={i} className="flex gap-2">
@@ -80,8 +83,8 @@ export function ProjectsSection() {
               </ul>
             </div>
             {project.result && (
-              <p className="mt-2 text-sm text-cream-muted">
-                <span className="font-medium text-cream">Result: </span>
+              <p className="mt-2 text-sm text-gray-600 dark:text-cream-muted">
+                <span className="font-medium text-gray-900 dark:text-cream">Result: </span>
                 {project.result}
               </p>
             )}
@@ -102,7 +105,7 @@ export function ProjectsSection() {
                     href={project.demoUrl}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="text-sm font-medium text-cream underline-offset-4 hover:text-terracotta hover:underline focus-visible:underline"
+                    className="text-sm font-medium text-gray-900 underline-offset-4 hover:text-terracotta hover:underline focus-visible:underline dark:text-cream"
                   >
                     View demo
                   </Link>
@@ -112,7 +115,7 @@ export function ProjectsSection() {
                     href={project.githubUrl}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="text-sm font-medium text-cream underline-offset-4 hover:text-terracotta hover:underline focus-visible:underline"
+                    className="text-sm font-medium text-gray-900 underline-offset-4 hover:text-terracotta hover:underline focus-visible:underline dark:text-cream"
                   >
                     GitHub
                   </Link>
@@ -124,13 +127,14 @@ export function ProjectsSection() {
       </ul>
       {otherContributions.length > 0 && (
         <div className="mt-10">
-          <h3 className="text-sm font-semibold uppercase tracking-widest text-cream-muted">
+          <h3 className="text-sm font-semibold uppercase tracking-widest text-gray-500 dark:text-cream-muted">
             Other Contributions
           </h3>
           <ul className="mt-4 space-y-2">
             {otherContributions.map((item) => (
-              <li key={item.name} className="text-sm text-cream-muted">
-                <span className="font-medium text-cream">{item.name}:</span> {item.note}
+              <li key={item.name} className="text-sm text-gray-600 dark:text-cream-muted">
+                <span className="font-medium text-gray-900 dark:text-cream">{item.name}:</span>{" "}
+                {item.note}
               </li>
             ))}
           </ul>
@@ -150,12 +154,12 @@ export function ExperienceSection() {
         {experience.map((item) => (
           <li key={`${item.company}-${item.role}`}>
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="text-base font-semibold text-cream">
+              <h3 className="text-base font-semibold text-gray-900 dark:text-cream">
                 {item.role} · {item.company}
               </h3>
-              <span className="text-sm text-cream-muted">{item.period}</span>
+              <span className="text-sm text-gray-500 dark:text-cream-muted">{item.period}</span>
             </div>
-            <p className="mt-2 text-sm text-cream-muted">{item.description}</p>
+            <p className="mt-2 text-sm text-gray-600 dark:text-cream-muted">{item.description}</p>
             {item.tech && item.tech.length > 0 && (
               <ul className="mt-3 flex flex-wrap gap-2" aria-label="Technologies used">
                 {item.tech.map((tech) => (
@@ -182,18 +186,7 @@ export function ContactSection() {
     <section id="contact" aria-label="Contact" className="mb-16 scroll-mt-24">
       <SectionHeading>Contact</SectionHeading>
       {contact.message && (
-        <p className="leading-relaxed text-cream-muted">{contact.message}</p>
-      )}
-      {contact.email && (
-        <div className="mt-4 flex flex-wrap items-center gap-4">
-          <Link
-            href={`mailto:${contact.email}`}
-            className="inline-flex items-center rounded-full bg-terracotta px-4 py-2 text-sm font-semibold text-charcoal transition-colors hover:bg-terracotta/90 motion-reduce:transition-none"
-          >
-            Email me
-          </Link>
-          <CopyEmailButton email={contact.email} />
-        </div>
+        <p className="leading-relaxed text-gray-600 dark:text-cream-muted">{contact.message}</p>
       )}
     </section>
   );
